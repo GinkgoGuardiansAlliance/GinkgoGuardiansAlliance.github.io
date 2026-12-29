@@ -72,6 +72,27 @@ h2 .grad{background:linear-gradient(100deg,var(--orange),var(--amber));-webkit-b
 .vcard h3{font-size:20px;margin-bottom:10px;color:var(--amber)}
 .vcard p{font-size:14.5px;color:rgba(255,248,240,.7)}
 
+/* products overview */
+.products{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:52px}
+@media(max-width:820px){.products{grid-template-columns:1fr}}
+.pcard{display:block;text-decoration:none;color:var(--cream);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px 34px;transition:.35s;position:relative;overflow:hidden}
+.pcard::before{content:"";position:absolute;top:0;left:0;right:0;height:4px}
+.pcard.warm::before{background:linear-gradient(90deg,var(--orange),var(--amber))}
+.pcard.green::before{background:linear-gradient(90deg,var(--green),var(--amber))}
+.pcard:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.pcard.warm:hover{border-color:rgba(255,140,66,.6)}
+.pcard.green:hover{border-color:rgba(6,214,160,.6)}
+.pcard .pico{font-size:40px;display:block;margin-bottom:20px}
+.pcard .pname{font-size:26px;font-weight:800;letter-spacing:1px}
+.pcard .pname small{font-size:14px;font-weight:600;color:rgba(255,248,240,.55);margin-left:8px;letter-spacing:1px}
+.pcard .ptag{margin:10px 0 16px;font-size:16px;font-weight:700}
+.pcard.warm .ptag{color:var(--orange)}
+.pcard.green .ptag{color:var(--green)}
+.pcard p{font-size:14.5px;color:rgba(255,248,240,.72)}
+.pfeat{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.pfeat span{padding:5px 13px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:rgba(255,248,240,.75)}
+.plink{margin-top:26px;font-size:14.5px;font-weight:700;color:var(--amber)}
+
 /* flow */
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px;counter-reset:step}
 @media(max-width:900px){.flow{grid-template-columns:repeat(2,1fr)}}
@@ -146,7 +167,7 @@ footer a{color:var(--amber);text-decoration:none}
   <div class="wrap">
     <div class="logo"><span class="leaf">🍂</span>银杏守护联盟</div>
     <div class="navlinks">
-      <a href="#mission">使命</a><a href="#ezlove">易挂念</a><a href="#story">真实故事</a><a href="#neighborcare">邻里帮</a><a href="#join">加入我们</a>
+      <a href="#mission">使命</a><a href="#products">两大产品</a><a href="#ezlove">易挂念</a><a href="#story">真实故事</a><a href="#neighborcare">邻里帮</a><a href="#join">加入我们</a>
     </div>
   </div>
 </nav>
@@ -156,9 +177,9 @@ footer a{color:var(--amber);text-decoration:none}
   <div class="wrap">
     <div class="badge"><span class="dot"></span>公益 · 开源 · 进行中</div>
     <h1>让牵挂，<span class="grad">被看见</span><br>让守护，<span class="grad">不打扰</span></h1>
-    <p class="hero-sub">我们是 <b>银杏守护联盟（Ginkgo Guardians Alliance）</b>。一群相信技术应该有温度的工程师，为独居老人做了一件小事：子女分享日常，老人点开看看，<b>AI 在背后默默守望</b>——当生活轨迹出现异常，爱与社区会第一时间赶到。</p>
+    <p class="hero-sub">我们是 <b>银杏守护联盟（Ginkgo Guardians Alliance）</b>。一群相信技术应该有温度的工程师，用<b>两款独立产品</b>守护独居老人：<b>易挂念</b>让子女的牵挂被看见，<b>邻里帮</b>让社区的守护不打扰——当生活轨迹出现异常，爱与社区会第一时间赶到。</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="#ezlove">了解易挂念 →</a>
+      <a class="btn btn-primary" href="#products">看看两大产品 →</a>
       <a class="btn btn-ghost" href="#story">读一个真实的故事</a>
     </div>
   </div>
@@ -180,10 +201,38 @@ footer a{color:var(--amber);text-decoration:none}
   </div>
 </section>
 
+<section id="products">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">TWO PRODUCTS · 两大产品</div>
+      <h2>一个联盟，<span class="grad">两份守护</span></h2>
+      <p class="lead">易挂念连接小家，邻里帮连接社区——两条独立的产品线，同一个使命：让每一位独居老人都被温柔地惦记着。</p>
+    </div>
+    <div class="products">
+      <a class="pcard warm reveal" href="#ezlove">
+        <span class="pico">💌</span>
+        <div class="pname">易挂念 <small>EZLove</small></div>
+        <div class="ptag">让牵挂，被看见</div>
+        <p>子女分享日常，老人点开即报平安；NB-IoT 传感网络 + AI 预警，异常时家人与社区第一时间赶到。</p>
+        <div class="pfeat"><span>微信小程序</span><span>家庭端</span><span>AI 预警</span></div>
+        <div class="plink">了解产品 →</div>
+      </a>
+      <a class="pcard green reveal" href="#neighborcare">
+        <span class="pico">🏘️</span>
+        <div class="pname">邻里帮 <small>NeighborCare</small></div>
+        <div class="ptag">知道您在，不打扰您</div>
+        <p>复用社区公共摄像头做低频无感活动确认，两级预警 + 楼长／网格员上门闭环，隐私红线写进代码。</p>
+        <div class="pfeat"><span>社区端</span><span>无感守护</span><span>隐私优先</span></div>
+        <div class="plink">了解产品 →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section id="ezlove">
   <div class="wrap">
     <div class="reveal">
-      <div class="kicker">FLAGSHIP · 旗舰项目</div>
+      <div class="kicker">PRODUCT 01 · 产品一</div>
       <h2>易挂念 <span class="grad">EZLove</span></h2>
       <p class="lead">微信小程序 + 社区管理后台 + NB-IoT 传感网络。子女端分享日常，老人端大字极简，社区端一屏掌握辖区老人的今日状态。</p>
     </div>
@@ -235,7 +284,7 @@ footer a{color:var(--amber);text-decoration:none}
 <section id="neighborcare">
   <div class="wrap">
     <div class="reveal">
-      <div class="kicker">COMMUNITY · 社区项目</div>
+      <div class="kicker">PRODUCT 02 · 产品二</div>
       <h2>邻里帮 <span class="grad" style="background:linear-gradient(100deg,var(--green),var(--amber));-webkit-background-clip:text;background-clip:text">NeighborCare</span></h2>
       <div class="tagline">“知道您在，不打扰您。”</div>
       <p class="lead" style="margin-top:18px">复用社区已有的公共摄像头，做低频次、无感、隐私安全的活动比对，确认独居老人当日是否有活动；未检测到活动即触发两级预警，由楼长／网格员上门核实、人工闭环——一套低成本、可复制的社区养老数字化样板。</p>
