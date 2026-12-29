@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>银杏守护联盟 · 让牵挂，被看见</title>
-<meta name="description" content="银杏守护联盟 Ginkgo Guardians Alliance —— 用技术守护独居老人。易挂念：子女分享日常，AI 默默守护；邻里帮：让社区更有温度。">
+<meta name="description" content="银杏守护联盟 Ginkgo Guardians Alliance —— 用技术守护独居老人。三款公益产品：易挂念（子女牵挂·AI守护）、邻里帮（社区无感守护）、银杏助手（帮长者跳过广告）。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍂</text></svg>">
 <style>
 :root{
@@ -22,7 +22,7 @@ canvas#leaves{position:fixed;inset:0;z-index:0;pointer-events:none}
 /* ---------- nav ---------- */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(28,18,8,.55);border-bottom:1px solid var(--line);transition:.3s}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:1px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:1px;text-decoration:none;color:var(--cream)}
 .logo .leaf{font-size:22px;filter:drop-shadow(0 0 8px rgba(255,140,66,.7))}
 .navlinks{display:flex;gap:26px;font-size:14px}
 .navlinks a{color:rgba(255,248,240,.75);text-decoration:none;transition:.25s;position:relative}
@@ -41,7 +41,7 @@ header{min-height:100vh;display:flex;align-items:center;position:relative;paddin
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 h1{font-size:clamp(42px,7.2vw,84px);line-height:1.18;font-weight:800;letter-spacing:2px}
 h1 .grad{background:linear-gradient(100deg,var(--orange) 10%,var(--amber) 55%,#ffe9b0 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-sub{margin-top:26px;font-size:clamp(16px,2.2vw,20px);color:rgba(255,248,240,.82);max-width:640px}
+.hero-sub{margin-top:26px;font-size:clamp(16px,2.2vw,20px);color:rgba(255,248,240,.82);max-width:680px}
 .hero-sub b{color:var(--amber);font-weight:600}
 .hero-cta{margin-top:44px;display:flex;gap:18px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:15px 34px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;transition:.3s;letter-spacing:1px}
@@ -72,82 +72,29 @@ h2 .grad{background:linear-gradient(100deg,var(--orange),var(--amber));-webkit-b
 .vcard h3{font-size:20px;margin-bottom:10px;color:var(--amber)}
 .vcard p{font-size:14.5px;color:rgba(255,248,240,.7)}
 
-/* products overview */
-.products{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:52px}
-@media(max-width:820px){.products{grid-template-columns:1fr}}
-.pcard{display:block;text-decoration:none;color:var(--cream);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px 34px;transition:.35s;position:relative;overflow:hidden}
+/* products overview — three equal cards */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+@media(max-width:920px){.products{grid-template-columns:1fr}}
+.pcard{display:flex;flex-direction:column;text-decoration:none;color:var(--cream);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:38px 30px;transition:.35s;position:relative;overflow:hidden}
 .pcard::before{content:"";position:absolute;top:0;left:0;right:0;height:4px}
 .pcard.warm::before{background:linear-gradient(90deg,var(--orange),var(--amber))}
 .pcard.green::before{background:linear-gradient(90deg,var(--green),var(--amber))}
+.pcard.gold::before{background:linear-gradient(90deg,var(--amber),#ffe9b0)}
 .pcard:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .pcard.warm:hover{border-color:rgba(255,140,66,.6)}
 .pcard.green:hover{border-color:rgba(6,214,160,.6)}
+.pcard.gold:hover{border-color:rgba(255,209,102,.65)}
 .pcard .pico{font-size:40px;display:block;margin-bottom:20px}
-.pcard .pname{font-size:26px;font-weight:800;letter-spacing:1px}
-.pcard .pname small{font-size:14px;font-weight:600;color:rgba(255,248,240,.55);margin-left:8px;letter-spacing:1px}
-.pcard .ptag{margin:10px 0 16px;font-size:16px;font-weight:700}
+.pcard .pname{font-size:25px;font-weight:800;letter-spacing:1px}
+.pcard .pname small{display:block;font-size:13px;font-weight:600;color:rgba(255,248,240,.55);margin-top:4px;letter-spacing:1px}
+.pcard .ptag{margin:12px 0 14px;font-size:15.5px;font-weight:700}
 .pcard.warm .ptag{color:var(--orange)}
 .pcard.green .ptag{color:var(--green)}
-.pcard p{font-size:14.5px;color:rgba(255,248,240,.72)}
-.pfeat{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.pcard.gold .ptag{color:var(--amber)}
+.pcard p{font-size:14px;color:rgba(255,248,240,.72)}
+.pfeat{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .pfeat span{padding:5px 13px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:rgba(255,248,240,.75)}
-.plink{margin-top:26px;font-size:14.5px;font-weight:700;color:var(--amber)}
-
-/* flow */
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px;counter-reset:step}
-@media(max-width:900px){.flow{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.flow{grid-template-columns:1fr}}
-.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 24px;position:relative;transition:.35s}
-.step:hover{transform:translateY(-6px);border-color:rgba(255,140,66,.55);box-shadow:0 16px 40px rgba(0,0,0,.35)}
-.step .num{font-size:13px;font-weight:800;color:var(--orange);letter-spacing:2px}
-.step .ico{font-size:32px;margin:14px 0 12px;display:block}
-.step h3{font-size:17.5px;margin-bottom:8px}
-.step p{font-size:13.5px;color:rgba(255,248,240,.66)}
-.step .arrow{position:absolute;right:-15px;top:50%;transform:translateY(-50%);color:var(--orange);font-size:18px;z-index:2}
-@media(max-width:900px){.step .arrow{display:none}}
-
-/* devices + stats */
-.duo{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;margin-top:64px;align-items:center}
-@media(max-width:860px){.duo{grid-template-columns:1fr}}
-.devlist{display:flex;flex-direction:column;gap:14px}
-.dev{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;transition:.3s}
-.dev:hover{border-color:rgba(6,214,160,.5);transform:translateX(6px)}
-.dev .ico{font-size:26px}
-.dev h4{font-size:16px;color:var(--cream)}
-.dev p{font-size:13px;color:rgba(255,248,240,.62)}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.stat{background:linear-gradient(150deg,rgba(255,140,66,.12),rgba(255,209,102,.05));border:1px solid var(--line);border-radius:20px;padding:30px 22px;text-align:center}
-.stat .n{font-size:clamp(34px,4.5vw,48px);font-weight:800;background:linear-gradient(120deg,var(--orange),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat .t{font-size:13.5px;color:rgba(255,248,240,.7);margin-top:6px;letter-spacing:1px}
-
-/* story */
-#story{background:linear-gradient(180deg,transparent,rgba(255,140,66,.05) 30%,rgba(255,140,66,.05) 70%,transparent)}
-.story-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;margin-top:52px;align-items:start}
-@media(max-width:860px){.story-grid{grid-template-columns:1fr}}
-.quote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:18px;padding:34px 30px;font-size:17px;color:rgba(255,248,240,.88)}
-.quote .who{margin-top:18px;font-size:13.5px;color:var(--amber)}
-.timeline{position:relative;padding-left:34px}
-.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--orange),var(--green))}
-.titem{position:relative;padding-bottom:30px}
-.titem:last-child{padding-bottom:0}
-.titem::before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--deep);border:3px solid var(--orange);box-shadow:0 0 12px rgba(255,140,66,.6)}
-.titem.safe::before{border-color:var(--green);box-shadow:0 0 12px rgba(6,214,160,.6)}
-.titem .time{font-size:13px;font-weight:800;color:var(--amber);letter-spacing:1px}
-.titem h4{font-size:16.5px;margin:4px 0}
-.titem p{font-size:13.5px;color:rgba(255,248,240,.64)}
-
-/* neighborcare */
-.nc{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:52px}
-@media(max-width:820px){.nc{grid-template-columns:1fr}}
-.nc .vcard h3{color:var(--green)}
-.tagline{margin-top:26px;font-size:clamp(19px,2.6vw,26px);color:var(--green);font-weight:700;letter-spacing:2px}
-.privacy{margin-top:44px;background:linear-gradient(135deg,rgba(6,214,160,.1),rgba(6,214,160,.03));border:1px solid rgba(6,214,160,.35);border-radius:22px;padding:38px 34px}
-.privacy h3{font-size:19px;color:var(--green);margin-bottom:20px;display:flex;align-items:center;gap:10px}
-.privacy ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:13px 26px}
-@media(max-width:760px){.privacy ul{grid-template-columns:1fr}}
-.privacy li{font-size:14px;color:rgba(255,248,240,.82);padding-left:26px;position:relative}
-.privacy li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
-.nc-note{margin-top:26px;font-size:13.5px;color:rgba(255,248,240,.55)}
+.plink{margin-top:auto;padding-top:24px;font-size:14.5px;font-weight:700;color:var(--amber)}
 
 /* join */
 .join-box{margin-top:52px;background:linear-gradient(135deg,rgba(255,140,66,.16),rgba(255,209,102,.06));border:1px solid rgba(255,209,102,.35);border-radius:26px;padding:54px 44px;text-align:center;position:relative;overflow:hidden}
@@ -165,9 +112,9 @@ footer a{color:var(--amber);text-decoration:none}
 
 <nav>
   <div class="wrap">
-    <div class="logo"><span class="leaf">🍂</span>银杏守护联盟</div>
+    <a class="logo" href="./"><span class="leaf">🍂</span>银杏守护联盟</a>
     <div class="navlinks">
-      <a href="#mission">使命</a><a href="#products">两大产品</a><a href="#ezlove">易挂念</a><a href="#story">真实故事</a><a href="#neighborcare">邻里帮</a><a href="#join">加入我们</a>
+      <a href="#mission">使命</a><a href="#products">三款产品</a><a href="ezlove.html">易挂念</a><a href="neighborcare.html">邻里帮</a><a href="xadskip.html">银杏助手</a><a href="#join">加入我们</a>
     </div>
   </div>
 </nav>
@@ -177,10 +124,10 @@ footer a{color:var(--amber);text-decoration:none}
   <div class="wrap">
     <div class="badge"><span class="dot"></span>公益 · 开源 · 进行中</div>
     <h1>让牵挂，<span class="grad">被看见</span><br>让守护，<span class="grad">不打扰</span></h1>
-    <p class="hero-sub">我们是 <b>银杏守护联盟（Ginkgo Guardians Alliance）</b>。一群相信技术应该有温度的工程师，用<b>两款独立产品</b>守护独居老人：<b>易挂念</b>让子女的牵挂被看见，<b>邻里帮</b>让社区的守护不打扰——当生活轨迹出现异常，爱与社区会第一时间赶到。</p>
+    <p class="hero-sub">我们是 <b>银杏守护联盟（Ginkgo Guardians Alliance）</b>。一群相信技术应该有温度的工程师，用<b>三款独立公益产品</b>守护长者：<b>易挂念</b>让子女的牵挂被看见，<b>邻里帮</b>让社区的守护不打扰，<b>银杏助手</b>让长者的手机少点几下——当生活出现异常，爱与社区会第一时间赶到。</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="#products">看看两大产品 →</a>
-      <a class="btn btn-ghost" href="#story">读一个真实的故事</a>
+      <a class="btn btn-primary" href="#products">看看三款产品 →</a>
+      <a class="btn btn-ghost" href="ezlove.html#story">读一个真实的故事</a>
     </div>
   </div>
   <div class="scroll-hint">向下滚动 ↓</div>
@@ -204,108 +151,36 @@ footer a{color:var(--amber);text-decoration:none}
 <section id="products">
   <div class="wrap">
     <div class="reveal">
-      <div class="kicker">TWO PRODUCTS · 两大产品</div>
-      <h2>一个联盟，<span class="grad">两份守护</span></h2>
-      <p class="lead">易挂念连接小家，邻里帮连接社区——两条独立的产品线，同一个使命：让每一位独居老人都被温柔地惦记着。</p>
+      <div class="kicker">THREE PRODUCTS · 三款产品</div>
+      <h2>一个联盟，<span class="grad">三份守护</span></h2>
+      <p class="lead">易挂念连接小家，邻里帮连接社区，银杏助手陪伴每一次点亮屏幕——三条独立的产品线，同一个使命：让每一位长者都被温柔地惦记着。</p>
     </div>
     <div class="products">
-      <a class="pcard warm reveal" href="#ezlove">
+      <a class="pcard warm reveal" href="ezlove.html">
         <span class="pico">💌</span>
-        <div class="pname">易挂念 <small>EZLove</small></div>
+        <div class="pname">易挂念 <small>EZLove · 家庭守护</small></div>
         <div class="ptag">让牵挂，被看见</div>
         <p>子女分享日常，老人点开即报平安；NB-IoT 传感网络 + AI 预警，异常时家人与社区第一时间赶到。</p>
         <div class="pfeat"><span>微信小程序</span><span>家庭端</span><span>AI 预警</span></div>
-        <div class="plink">了解产品 →</div>
+        <div class="plink">进入产品详情 →</div>
       </a>
-      <a class="pcard green reveal" href="#neighborcare">
+      <a class="pcard green reveal" href="neighborcare.html">
         <span class="pico">🏘️</span>
-        <div class="pname">邻里帮 <small>NeighborCare</small></div>
+        <div class="pname">邻里帮 <small>NeighborCare · 社区守护</small></div>
         <div class="ptag">知道您在，不打扰您</div>
         <p>复用社区公共摄像头做低频无感活动确认，两级预警 + 楼长／网格员上门闭环，隐私红线写进代码。</p>
         <div class="pfeat"><span>社区端</span><span>无感守护</span><span>隐私优先</span></div>
-        <div class="plink">了解产品 →</div>
+        <div class="plink">进入产品详情 →</div>
+      </a>
+      <a class="pcard gold reveal" href="xadskip.html">
+        <span class="pico">🍃</span>
+        <div class="pname">银杏助手 <small>XAdSkip · 手机助老</small></div>
+        <div class="ptag">少点几下，手机更好用</div>
+        <p>帮 60 岁及以上长者跳过手机广告，免费开源；规则内置、装好即用，家人可协助安装，随时可暂停。</p>
+        <div class="pfeat"><span>Android</span><span>免费开源</span><span>公益助老</span></div>
+        <div class="plink">进入产品详情 →</div>
       </a>
     </div>
-  </div>
-</section>
-
-<section id="ezlove">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="kicker">PRODUCT 01 · 产品一</div>
-      <h2>易挂念 <span class="grad">EZLove</span></h2>
-      <p class="lead">微信小程序 + 社区管理后台 + NB-IoT 传感网络。子女端分享日常，老人端大字极简，社区端一屏掌握辖区老人的今日状态。</p>
-    </div>
-    <div class="flow">
-      <div class="step reveal"><div class="num">STEP 01</div><span class="ico">💌</span><h3>子女发送牵挂</h3><p>一张照片、一段语音、一句问候，AI 还能帮你写出更贴心的话。</p><span class="arrow">➜</span></div>
-      <div class="step reveal"><div class="num">STEP 02</div><span class="ico">👵</span><h3>老人点开查看</h3><p>微信聊天里的小程序卡片，点一下就行。大字体、高对比、零学习。</p><span class="arrow">➜</span></div>
-      <div class="step reveal"><div class="num">STEP 03</div><span class="ico">💚</span><h3>已读即在线</h3><p>查看行为自动记录为平安信号，子女安心，社区放心。</p><span class="arrow">➜</span></div>
-      <div class="step reveal"><div class="num">STEP 04</div><span class="ico">🛎️</span><h3>异常温柔预警</h3><p>长时间无活动轨迹？系统提醒子女与社区："去打个电话，或上门看看。"</p></div>
-    </div>
-    <div class="duo">
-      <div class="devlist">
-        <div class="dev reveal"><span class="ico">🌡️</span><div><h4>红外探测器</h4><p>感知房间里的活动轨迹，判断"今天有没有好好生活"，不拍摄任何画面。</p></div></div>
-        <div class="dev reveal"><span class="ico">🚪</span><div><h4>门磁传感器</h4><p>记录出门与回家的节奏，生活规律一目了然。</p></div></div>
-        <div class="dev reveal"><span class="ico">🔊</span><div><h4>语音报警器</h4><p>老人身体不适时，一键呼叫，声音直达家人与社区。</p></div></div>
-      </div>
-      <div class="stats">
-        <div class="stat reveal"><div class="n" data-count="63">0</div><div class="t">台守护设备在线</div></div>
-        <div class="stat reveal"><div class="n" data-count="21">0</div><div class="t">位独居老人被守护</div></div>
-        <div class="stat reveal"><div class="n" data-count="24">0</div><div class="t">小时全天候守望</div></div>
-        <div class="stat reveal"><div class="n" data-count="100" data-suffix="%">0</div><div class="t">公益免费 · 开源共建</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="story">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="kicker">TRUE STORY · 真实故事</div>
-      <h2>今年冬天的一个早晨，<span class="grad">预警跑赢了意外</span></h2>
-      <p class="lead">以下时间线来自系统真实记录（已隐去个人信息）。一位独居老人突发头晕头痛、脚部抽筋，卧床无法起身——家里没有别人，但"牵挂"没有缺席。</p>
-    </div>
-    <div class="story-grid">
-      <div class="quote reveal">
-        "工作人员和子女多次打电话都无人接听，上门敲门也没有应答。子女赶过去开了门，第一时间把老人送去了医院。家属说：<b>多亏了 AI 预警的介入。</b>"
-        <div class="who">—— 社区工作人员的手记</div>
-      </div>
-      <div class="timeline">
-        <div class="titem reveal"><div class="time">前一天 15:42</div><h4>最后一次出门</h4><p>门磁记录下老人当天的最后一次开合，此后整夜安静。</p></div>
-        <div class="titem reveal"><div class="time">08:17</div><h4>红外察觉异常</h4><p>探测区域长时间无人活动，系统开始留意。</p></div>
-        <div class="titem reveal"><div class="time">09:19</div><h4>预警发出 🛎️</h4><p>"建议电话或上门问候"——提醒同时送达子女与社区网格员。</p></div>
-        <div class="titem safe reveal"><div class="time">09:50</div><h4>门开了 💚</h4><p>门磁打开、红外检测到活动——子女与工作人员赶到了。</p></div>
-        <div class="titem safe reveal"><div class="time">10:13</div><h4>送医救治 🏥</h4><p>老人被及时送往医院。从预警到进门，只用了 31 分钟。</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="neighborcare">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="kicker">PRODUCT 02 · 产品二</div>
-      <h2>邻里帮 <span class="grad" style="background:linear-gradient(100deg,var(--green),var(--amber));-webkit-background-clip:text;background-clip:text">NeighborCare</span></h2>
-      <div class="tagline">“知道您在，不打扰您。”</div>
-      <p class="lead" style="margin-top:18px">复用社区已有的公共摄像头，做低频次、无感、隐私安全的活动比对，确认独居老人当日是否有活动；未检测到活动即触发两级预警，由楼长／网格员上门核实、人工闭环——一套低成本、可复制的社区养老数字化样板。</p>
-    </div>
-    <div class="flow" style="grid-template-columns:repeat(3,1fr)">
-      <div class="step reveal"><div class="num">STEP 01</div><span class="ico">📷</span><h3>低频无感比对</h3><p>复用公共摄像头，低频次确认“今天有活动”，不拍摄、不存图、不打扰日常生活。</p><span class="arrow">➜</span></div>
-      <div class="step reveal"><div class="num">STEP 02</div><span class="ico">🛎️</span><h3>两级预警</h3><p>当日活动缺失即触发预警，逐级升级，提醒楼长与网格员关注。</p><span class="arrow">➜</span></div>
-      <div class="step reveal"><div class="num">STEP 03</div><span class="ico">🚶</span><h3>人工上门闭环</h3><p>工单必须由人上门核实并闭环——技术只负责发现，温度由人送达。</p></div>
-    </div>
-    <div class="privacy reveal">
-      <h3>🔒 隐私红线，写进代码里</h3>
-      <ul>
-        <li>不存视频与人脸图片，仅保留特征向量</li>
-        <li>未授权不建库、不比对</li>
-        <li>撤销授权 30 天内清除留痕</li>
-        <li>楼长仅本楼栋、家属仅绑定老人（SQL 级隔离）</li>
-        <li>工单必须人工闭环，绝不自动“结案”</li>
-        <li>身份证／电话加密存储，演示数据全脱敏</li>
-      </ul>
-    </div>
-    <p class="nc-note reveal">三端协同：PC 管理后台（系统管理员）· H5 移动端（网格员／楼长／家属）· 后端 API —— 北山社区试点中。</p>
   </div>
 </section>
 
@@ -319,7 +194,7 @@ footer a{color:var(--amber);text-decoration:none}
       <h3>🍂 银杏守护联盟 · 开源共建</h3>
       <p>无论你是工程师、设计师、社区工作者，还是只是想为家里的老人做点什么——都欢迎加入。代码开源在 GitHub，公益项目，永久免费。</p>
       <div class="chips">
-        <span class="chip">微信小程序</span><span class="chip">Vue 3</span><span class="chip">FastAPI</span><span class="chip">NB-IoT 物联网</span><span class="chip">AI 大模型</span><span class="chip"> PostgreSQL</span>
+        <span class="chip">微信小程序</span><span class="chip">Vue 3</span><span class="chip">FastAPI</span><span class="chip">NB-IoT 物联网</span><span class="chip">AI 大模型</span><span class="chip">PostgreSQL</span><span class="chip">Android 无障碍</span>
       </div>
       <a class="btn btn-primary" href="https://github.com/GinkgoGuardiansAlliance" target="_blank" rel="noopener">访问 GitHub 组织 ↗</a>
     </div>
@@ -328,8 +203,8 @@ footer a{color:var(--amber);text-decoration:none}
 
 <footer>
   <div class="wrap">
-    <p>🍂 银杏守护联盟 Ginkgo Guardians Alliance · 用 <span class="heart">♥</span> 与代码守护每一位独居老人</p>
-    <p style="margin-top:8px">易挂念 EZLove · 邻里帮 NeighborCare · <a href="https://github.com/GinkgoGuardiansAlliance" target="_blank" rel="noopener">GitHub</a></p>
+    <p>🍂 银杏守护联盟 Ginkgo Guardians Alliance · 用 <span class="heart">♥</span> 与代码守护每一位长者</p>
+    <p style="margin-top:8px"><a href="ezlove.html">易挂念 EZLove</a> · <a href="neighborcare.html">邻里帮 NeighborCare</a> · <a href="xadskip.html">银杏助手 XAdSkip</a> · <a href="https://github.com/GinkgoGuardiansAlliance" target="_blank" rel="noopener">GitHub</a></p>
   </div>
 </footer>
 
@@ -357,13 +232,6 @@ requestAnimationFrame(tick)})();
 /* ---------- 滚动显现 ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
-
-/* ---------- 数字滚动 ---------- */
-const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);
-const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now();
-(function step(t){const p=Math.min((t-t0)/1600,1),ease=1-Math.pow(1-p,3);
-el.textContent=Math.round(end*ease)+suf;if(p<1)requestAnimationFrame(step)})(t0)}),{threshold:.5});
-document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
 
 /* ---------- 卡片光斑跟随 ---------- */
 document.querySelectorAll('.vcard').forEach(c=>c.addEventListener('mousemove',e=>{
