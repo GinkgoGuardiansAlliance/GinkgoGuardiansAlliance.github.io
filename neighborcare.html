@@ -34,7 +34,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 @media(max-width:760px){.navlinks{display:none}}
 
 /* ---------- hero ---------- */
-header{min-height:88vh;display:flex;align-items:center;position:relative;padding:130px 0 70px}
+header{min-height:88vh;display:flex;align-items:center;position:relative;padding:130px 0 70px;overflow:clip}
 .hero-glow{position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(6,214,160,.18),transparent 65%);top:-140px;right:-160px;animation:breathe 7s ease-in-out infinite}
 .hero-glow.g2{width:460px;height:460px;background:radial-gradient(circle,rgba(255,209,102,.14),transparent 65%);top:auto;bottom:-120px;left:-140px;right:auto;animation-delay:3s}
 @keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
@@ -108,7 +108,7 @@ footer a{color:var(--amber);text-decoration:none}
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="./"><img class="leaf-img" src="assets/logo.png" alt="银杏守护联盟徽标">银杏守护联盟</a>
+    <a class="logo" href="./"><img class="leaf-img" src="assets/logo.png" alt="银杏守护联盟徽标" width="34" height="34">银杏守护联盟</a>
     <div class="navlinks">
       <a class="back" href="./">← 返回联盟门户</a><a href="#how">工作原理</a><a href="#privacy">隐私红线</a><a href="#ends">三端协同</a><a href="#pilot">试点与官网</a>
     </div>
@@ -203,6 +203,8 @@ footer a{color:var(--amber);text-decoration:none}
 </footer>
 
 <script>
+/* 刷新不回退滚动位置：避免部分浏览器/WebView 恢复位置逐次漂移 */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 /* ---------- 银杏叶飘落 ---------- */
 const cv=document.getElementById('leaves'),cx=cv.getContext('2d');let W,H,leaves=[];
 function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight}
