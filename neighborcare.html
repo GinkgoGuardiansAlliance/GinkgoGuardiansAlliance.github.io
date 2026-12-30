@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>邻里帮 NeighborCare · 知道您在，不打扰您 — 银杏守护联盟</title>
 <meta name="description" content="邻里帮 NeighborCare：复用社区公共摄像头做低频无感活动确认，两级预警 + 楼长／网格员上门闭环，隐私红线写进代码。银杏守护联盟公益产品。">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏘️</text></svg>">
+<link rel="icon" type="image/png" href="assets/logo.png">
 <style>
 :root{
   --orange:#FF8C42; --amber:#FFD166; --green:#06D6A0; --rose:#EF476F;
@@ -24,6 +24,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);ba
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:1px;text-decoration:none;color:var(--cream)}
 .logo .leaf{font-size:22px;filter:drop-shadow(0 0 8px rgba(255,140,66,.7))}
+.logo .leaf-img{width:34px;height:34px;border-radius:50%;filter:drop-shadow(0 0 6px rgba(255,209,102,.5))}
 .navlinks{display:flex;gap:26px;font-size:14px}
 .navlinks a{color:rgba(255,248,240,.75);text-decoration:none;transition:.25s;position:relative}
 .navlinks a:hover{color:var(--amber)}
@@ -107,7 +108,7 @@ footer a{color:var(--amber);text-decoration:none}
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="./"><span class="leaf">🍂</span>银杏守护联盟</a>
+    <a class="logo" href="./"><img class="leaf-img" src="assets/logo.png" alt="银杏守护联盟徽标">银杏守护联盟</a>
     <div class="navlinks">
       <a class="back" href="./">← 返回联盟门户</a><a href="#how">工作原理</a><a href="#privacy">隐私红线</a><a href="#ends">三端协同</a><a href="#pilot">试点与官网</a>
     </div>
